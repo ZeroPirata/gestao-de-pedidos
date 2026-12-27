@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:17
-    container_name: tmb_postgres
+    container_name: pedidos_postgres
     restart: always
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -19,7 +19,7 @@ services:
 
   rabbitmq:
     image: rabbitmq:3-management
-    container_name: tmb_rabbitmq
+    container_name: pedidos_rabbitmq
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -36,7 +36,7 @@ services:
     restart: unless-stopped
   
   api:
-    container_name: tmb_api
+    container_name: pedidos_api
     build:
       context: ./backend
       dockerfile: API/Dockerfile
@@ -67,7 +67,7 @@ services:
         condition: service_healthy
 
   worker:
-    container_name: tmb_worker
+    container_name: pedidos_worker
     build:
       context: ./backend
       dockerfile: Worker/Dockerfile
@@ -90,7 +90,7 @@ services:
 
   pgadmin:
     image: dpage/pgadmin4
-    container_name: tmb_pgadmin
+    container_name: pedidos_pgadmin
     restart: always
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@admin.com
@@ -105,11 +105,11 @@ services:
  
   healthchecks-ui:
     image: xabarilcoding/healthchecksui:latest
-    container_name: tmb_healthchecks_ui
+    container_name: pedidos_healthchecks_ui
     ports:
       - "${HEALTHCHECKS_UI_PORT}:80"
     environment:
-      - HealthChecksUI__HealthChecks__0__Name=TMB_API
+      - HealthChecksUI__HealthChecks__0__Name=Pedidos_API
       - HealthChecksUI__HealthChecks__0__Uri=http://api:8080/health
       - HealthChecksUI__StartupDelay=20 
     depends_on:
@@ -123,7 +123,7 @@ services:
       args:
         REACT_APP_SIGNALR_HUB_URL: "http://localhost:${API_PORT}/hubs/orders"
         REACT_APP_HEALTH_URL: "http://localhost:${HEALTHCHECKS_UI_PORT}/healthchecks-ui"
-        REACT_APP_TBM_API_URL: "http://localhost:${API_PORT}/api"
+        REACT_APP_API_URL: "http://localhost:${API_PORT}/api"
     ports:
         - "${REACT_PORT}:80"
     depends_on:
@@ -131,7 +131,7 @@ services:
 
   ef-tools:
     image: mcr.microsoft.com/dotnet/sdk:9.0
-    container_name: tmb_ef_tools
+    container_name: pedidos_ef_tools
     user: root
     volumes:
       - ./backend:/src:cached
