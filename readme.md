@@ -6,8 +6,8 @@ Aplicação para criar pedidos e acompanhar o status de cada um em tempo real. O
 
 O código fica em dois repositórios, incluídos aqui como submódulos:
 
-- [`backend`](https://github.com/ZeroPirata/tmb_dotnet_backend): API e worker
-- [`frontend`](https://github.com/ZeroPirata/tmb_react_frontend): interface web
+- [`backend`](https://github.com/ZeroPirata/gestao-de-pedidos-backend): API e worker
+- [`frontend`](https://github.com/ZeroPirata/gestao-de-pedidos-frontend): interface web
 
 ## Como funciona
 
@@ -36,7 +36,7 @@ Você precisa de Git, Docker com Docker Compose e Make.
 **1. Baixe o projeto com os submódulos**
 
 ```bash
-git clone --recurse-submodules https://github.com/ZeroPirata/tmb_desafio_tecnico.git gestao-de-pedidos
+git clone --recurse-submodules https://github.com/ZeroPirata/gestao-de-pedidos.git
 cd gestao-de-pedidos
 ```
 
