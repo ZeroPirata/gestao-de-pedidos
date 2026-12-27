@@ -1,6 +1,6 @@
 [submodule "backend"]
 	path = backend
-	url = https://github.com/ZeroPirata/tmb_dotnet_backend
+	url = https://github.com/ZeroPirata/gestao-de-pedidos-backend
 [submodule "frontend"]
 	path = frontend
-	url = https://github.com/ZeroPirata/tmb_react_frontend
+	url = https://github.com/ZeroPirata/gestao-de-pedidos-frontend
